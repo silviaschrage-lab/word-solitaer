@@ -68,12 +68,12 @@
     .brand-name {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 21px;
+      font-size: 23px;
       font-weight: 600;
       letter-spacing: -.3px;
     }
 
-    .brand-note { margin: 2px 0 0; color: #c7d9cf; font-size: 11px; }
+    .brand-note { margin: 2px 0 0; color: #c7d9cf; font-size: 12px; }
     .header-right { display: flex; align-items: center; gap: 12px; }
 
     .moves {
@@ -83,8 +83,9 @@
       text-align: center;
     }
 
-    .moves-label { display: block; color: #c7d9cf; font-size: 11px; }
-    .moves-value { display: block; font-size: 22px; font-weight: 700; line-height: 1.1; }
+    .moves-label { display: block; color: #c7d9cf; font-size: 12px; }
+    .moves-value { display: block; font-size: 24px; font-weight: 700; line-height: 1.1; }
+    .moves-value.over-limit { color: #ff8f86; }
 
     .light-button, .control-button, .primary-button {
       min-height: 42px;
@@ -97,7 +98,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .light-button { padding: 0 14px; font-size: 13px; }
+    .light-button { padding: 0 14px; font-size: 14px; }
     .light-button:hover, .control-button:hover { background: rgb(255 255 255 / 16%); }
     button:active { transform: scale(.98); }
 
@@ -109,7 +110,7 @@
       gap: 12px;
       margin: 0 2px 10px;
       color: #d3e0d4;
-      font-size: 12px;
+      font-size: 13px;
     }
 
     .top-row {
@@ -141,9 +142,9 @@
     .foundation.locked { border-style: dashed; color: #c6d4cb; background: rgb(9 50 36 / 20%); }
     .foundation.is-target { border-color: #f6d778; box-shadow: 0 0 0 3px rgb(246 215 120 / 22%); }
     .foundation-icon { color: var(--gold); font-size: 18px; line-height: 1; }
-    .foundation-name { font-size: clamp(11px, 1.4vw, 14px); font-weight: 700; overflow-wrap: anywhere; }
-    .foundation-count { color: #d3e0d4; font-size: 11px; }
-    .foundation-hint { color: #e9d694; font-size: 9px; }
+    .foundation-name { font-size: clamp(12px, 1.55vw, 15px); font-weight: 700; overflow-wrap: anywhere; }
+    .foundation-count { color: #d3e0d4; font-size: 12px; }
+    .foundation-hint { color: #e9d694; font-size: 10px; }
 
     .stock-slot {
       display: grid;
@@ -178,9 +179,9 @@
       box-shadow: inset 0 0 0 3px rgb(255 255 255 / 28%), inset 0 0 0 6px rgb(255 255 255 / 11%);
     }
 
-    .stock-symbol { font-size: 20px; line-height: 1; }
-    .stock-label { width: 100%; font-size: 9px; line-height: 1.1; overflow-wrap: anywhere; }
-    .stock-count { font-size: 9px; line-height: 1.1; }
+    .stock-symbol { font-size: 22px; line-height: 1; }
+    .stock-label { width: 100%; font-size: 10px; line-height: 1.1; overflow-wrap: anywhere; }
+    .stock-count { font-size: 10px; line-height: 1.1; }
 
     .stock-button:disabled {
       opacity: .6;
@@ -196,7 +197,7 @@
       color: var(--ink);
       background: var(--card);
       box-shadow: 0 3px 8px rgb(0 0 0 / 15%);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       overflow-wrap: anywhere;
     }
@@ -211,7 +212,7 @@
       padding: 8px;
       color: #c7d9cf;
       text-align: center;
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.35;
     }
 
@@ -238,7 +239,7 @@
       background: var(--card);
       box-shadow: 0 3px 8px rgb(0 0 0 / 15%);
       text-align: center;
-      font-size: clamp(10px, 1.2vw, 13px);
+      font-size: clamp(12px, 1.4vw, 15px);
       font-weight: 650;
       line-height: 1.2;
       overflow-wrap: anywhere;
@@ -280,7 +281,7 @@
       position: absolute;
       bottom: 5px;
       color: #694d1d;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       line-height: 1;
     }
@@ -314,15 +315,15 @@
       font-size: 22px;
     }
 
-    .status { min-height: 25px; margin: 13px 0 0; color: #d4e0d7; text-align: center; font-size: 13px; line-height: 1.5; }
+    .status { min-height: 25px; margin: 13px 0 0; color: #d4e0d7; text-align: center; font-size: 14px; line-height: 1.5; }
     .status.success { color: #f7df91; }
     .status.error { color: #ffd0b9; }
     .toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: 13px 0 0; }
-    .control-button { min-width: 104px; padding: 0 14px; font-size: 13px; font-weight: 600; }
+    .control-button { min-width: 104px; padding: 0 14px; font-size: 14px; font-weight: 600; }
     .control-button:disabled { opacity: .42; cursor: not-allowed; }
-    .primary-button { padding: 0 17px; border-color: #f4d274; color: #2b382f; background: #f4d274; font-size: 13px; font-weight: 700; }
+    .primary-button { padding: 0 17px; border-color: #f4d274; color: #2b382f; background: #f4d274; font-size: 14px; font-weight: 700; }
     .primary-button:hover { background: #ffdf83; }
-    .footer-note { margin: auto 0 0; padding-top: 17px; color: #c5d7cd; text-align: center; font-size: 10px; letter-spacing: .025em; }
+    .footer-note { margin: auto 0 0; padding-top: 17px; color: #c5d7cd; text-align: center; font-size: 11px; letter-spacing: .025em; }
 
     .modal-backdrop {
       position: fixed;
@@ -346,8 +347,8 @@
     }
 
     .modal-icon { color: var(--gold-dark); font-size: 28px; }
-    .modal h2 { margin: 10px 0 9px; font-family: Georgia, "Times New Roman", serif; font-size: 27px; font-weight: 500; }
-    .modal p { margin: 0 0 19px; color: #657168; font-size: 14px; line-height: 1.6; }
+    .modal h2 { margin: 10px 0 9px; font-family: Georgia, "Times New Roman", serif; font-size: 29px; font-weight: 500; }
+    .modal p { margin: 0 0 19px; color: #657168; font-size: 15px; line-height: 1.6; }
     .modal .primary-button { min-height: 44px; }
     [hidden] { display: none !important; }
 
@@ -364,45 +365,46 @@
       .app { padding-right: 12px; padding-left: 12px; }
       header { min-height: 44px; }
       .brand { gap: 8px; }
-      .brand-name { font-size: 18px; }
-      .brand-note { font-size: 10px; }
+      .brand-name { font-size: 19px; }
+      .brand-note { font-size: 11px; }
       .brand-mark { width: 33px; height: 33px; }
       .header-right { gap: 6px; }
       .moves { min-width: 57px; padding: 4px 7px; }
-      .light-button { min-height: 38px; padding: 0 10px; font-size: 12px; }
+      .light-button { min-height: 38px; padding: 0 10px; font-size: 13px; }
       main { padding-top: 14px; }
       .top-row { grid-template-columns: repeat(4, minmax(0, 1fr)) repeat(2, minmax(47px, .62fr)); gap: 5px; }
       .foundation, .stock-slot { min-height: 76px; border-radius: 9px; }
       .foundation { padding: 6px 3px; }
       .foundation-icon { font-size: 15px; }
-      .foundation-name { font-size: 10px; }
-      .foundation-count { font-size: 9px; }
-      .foundation-hint { font-size: 8px; }
-      .scoreline { margin-bottom: 7px; font-size: 10px; }
+      .foundation-name { font-size: 11px; }
+      .foundation-count { font-size: 10px; }
+      .foundation-hint { font-size: 9px; }
+      .scoreline { margin-bottom: 7px; font-size: 11px; }
       .stock-button, .waste-card { min-height: 76px; border-radius: 8px; }
       .stock-button { padding: 3px 1px; gap: 1px; }
-      .stock-symbol { font-size: 15px; }
-      .stock-label, .stock-count { font-size: 7px; }
-      .waste-card { padding: 4px 2px; font-size: 10px; }
+      .stock-symbol { font-size: 16px; }
+      .stock-label, .stock-count { font-size: 8px; }
+      .waste-card { padding: 4px 2px; font-size: 11px; }
+      .waste-placeholder { padding: 4px 0; font-size: 11px; }
       .tableau { gap: 4px; margin-top: 15px; }
       .column { min-height: 96px; padding: 0; }
       .word-card, .card-back { height: 86px; flex-basis: 86px; border-radius: 7px; }
       .card-stack > :not(:first-child) { margin-top: -62px; }
-      .word-card { padding: 5px 2px; font-size: 9px; }
+      .word-card { padding: 5px 2px; font-size: 10px; }
       .card-back { border-width: 1px; }
       .empty-column { min-height: 86px; }
-      .status { margin-top: 9px; font-size: 12px; }
+      .status { margin-top: 9px; font-size: 13px; }
       .toolbar { gap: 6px; margin-top: 8px; }
-      .control-button { min-width: 89px; min-height: 38px; padding: 0 8px; font-size: 11px; }
-      .primary-button { min-height: 38px; padding: 0 12px; font-size: 12px; }
+      .control-button { min-width: 89px; min-height: 38px; padding: 0 8px; font-size: 12px; }
+      .primary-button { min-height: 38px; padding: 0 12px; font-size: 13px; }
     }
 
     @media (max-width: 390px) {
       .top-row { grid-template-columns: repeat(4, minmax(0, 1fr)) repeat(2, minmax(40px, .58fr)); }
-      .foundation-name { font-size: 9px; }
+      .foundation-name { font-size: 10px; }
       .tableau { gap: 3px; }
-      .word-card { font-size: 8px; }
-      .control-button { min-width: 80px; font-size: 10px; }
+      .word-card { font-size: 9px; }
+      .control-button { min-width: 80px; font-size: 11px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -452,7 +454,7 @@
     <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
       <div class="modal-icon" id="modalIcon" aria-hidden="true">✦</div>
       <h2 id="modalTitle">So geht's</h2>
-      <p id="modalText">Karten kannst du antippen und danach das Ziel antippen oder sie direkt dorthin ziehen. Für jede Runde werden sechs Kategorien zufällig aus allen Themen ausgewählt. Offene Wortkarten derselben Kategorie lassen sich im Tableau aufeinanderlegen und als Stapel bewegen. Eine goldene Kategorienkarte darf dort auf ein passendes Wort gelegt werden, aber keine Karte auf eine Kategorienkarte. Oben gibt es vier freie Ablagen: Starte eine Kategorie mit ihrer goldenen Karte und lege nur passende Wörter darauf. Der fertige Stapel wird automatisch geleert. Auch der Nachziehstapel muss leer sein. Jede Kartenbewegung, jeder Zug vom Nachziehstapel und jedes Zurücklegen zählt als Zug.</p>
+      <p id="modalText">Karten kannst du antippen und danach das Ziel antippen oder sie direkt dorthin ziehen. Für jede Runde werden sechs Kategorien zufällig aus allen Themen ausgewählt. Zusammenhängende offene Karten derselben Kategorie bilden einen unteilbaren Stapel und werden immer gemeinsam bewegt. Eine goldene Kategorienkarte darf im Tableau auf ein passendes Wort gelegt werden, aber keine Karte auf eine Kategorienkarte. Oben gibt es vier freie Ablagen: Starte eine Kategorie mit ihrer goldenen Karte und lege nur passende Wörter darauf. Der fertige Stapel wird automatisch geleert. Auch der Nachziehstapel muss leer sein. Jede Kartenbewegung, jeder Zug vom Nachziehstapel und jedes Zurücklegen zählt als Zug.</p>
       <button class="primary-button" id="modalClose" type="button">Alles klar</button>
     </section>
   </div>
@@ -677,12 +679,12 @@
       const categoryOf = card => Math.floor(card / 2);
       const isGold = card => card % 2 === 0;
 
-      const addTableauMove = (sourceIndex, startIndex, targetIndex, wasteSource = false) => {
+      const addTableauMove = (sourceIndex, startIndex, endIndex, targetIndex, wasteSource = false) => {
         if (!wasteSource && sourceIndex === targetIndex) return;
         const source = wasteSource ? null : state.columns[sourceIndex];
         const pile = wasteSource
           ? [state.waste[state.waste.length - 1]]
-          : source.cards.slice(startIndex);
+          : source.cards.slice(startIndex, endIndex + 1);
         if (pile.length === 0 || !pile.every(card => categoryOf(card) === categoryOf(pile[0]))) return;
 
         const destination = state.columns[targetIndex];
@@ -696,8 +698,11 @@
           next.waste.pop();
         } else {
           const nextSource = next.columns[sourceIndex];
-          nextSource.cards.splice(startIndex);
-          if (nextSource.cards.length === nextSource.hidden && nextSource.hidden > 0) nextSource.hidden -= 1;
+          const reachesBottom = endIndex === nextSource.cards.length - 1;
+          nextSource.cards.splice(startIndex, endIndex - startIndex + 1);
+          if (reachesBottom && nextSource.cards.length === nextSource.hidden && nextSource.hidden > 0) {
+            nextSource.hidden -= 1;
+          }
         }
         next.columns[targetIndex].cards.push(...pile);
         normalizeSolverColumns(next);
@@ -721,17 +726,17 @@
         return targets;
       };
 
-      const addFoundationMove = (sourceIndex, startIndex, slotIndex, wasteSource = false) => {
+      const addFoundationMove = (sourceIndex, startIndex, endIndex, slotIndex, wasteSource = false) => {
         const source = wasteSource ? null : state.columns[sourceIndex];
         const pile = wasteSource
           ? [state.waste[state.waste.length - 1]]
-          : source.cards.slice(startIndex);
+          : source.cards.slice(startIndex, endIndex + 1);
         if (pile.length === 0) return;
         const categoryIndex = categoryOf(pile[0]);
         if (!pile.every(card => categoryOf(card) === categoryIndex)) return;
         const foundation = state.foundations[slotIndex];
         if (!foundation) {
-          if (!isGold(pile[0]) || (state.completed & (1 << categoryIndex))) return;
+          if (!pile.some(isGold) || (state.completed & (1 << categoryIndex))) return;
         } else if (foundation.categoryIndex !== categoryIndex || pile.some(isGold)) {
           return;
         }
@@ -741,8 +746,11 @@
           next.waste.pop();
         } else {
           const nextSource = next.columns[sourceIndex];
-          nextSource.cards.splice(startIndex);
-          if (nextSource.cards.length === nextSource.hidden && nextSource.hidden > 0) nextSource.hidden -= 1;
+          const reachesBottom = endIndex === nextSource.cards.length - 1;
+          nextSource.cards.splice(startIndex, endIndex - startIndex + 1);
+          if (reachesBottom && nextSource.cards.length === nextSource.hidden && nextSource.hidden > 0) {
+            nextSource.hidden -= 1;
+          }
         }
         const wordCount = pile.filter(card => !isGold(card)).length;
         if (!foundation) {
@@ -760,13 +768,13 @@
       };
 
       state.columns.forEach((column, sourceIndex) => {
-        let category = null;
-        for (let startIndex = column.cards.length - 1; startIndex >= column.hidden; startIndex -= 1) {
-          const nextCategory = categoryOf(column.cards[startIndex]);
-          if (category !== null && nextCategory !== category) break;
-          category = nextCategory;
+        for (let startIndex = column.hidden; startIndex < column.cards.length;) {
+          const category = categoryOf(column.cards[startIndex]);
+          let endIndex = startIndex;
+          while (endIndex + 1 < column.cards.length
+            && categoryOf(column.cards[endIndex + 1]) === category) endIndex += 1;
           for (const targetIndex of tableauTargets(sourceIndex, category)) {
-            addTableauMove(sourceIndex, startIndex, targetIndex);
+            addTableauMove(sourceIndex, startIndex, endIndex, targetIndex);
           }
           let emptyFoundationAdded = false;
           for (let slotIndex = 0; slotIndex < state.foundations.length; slotIndex += 1) {
@@ -774,14 +782,15 @@
               if (emptyFoundationAdded) continue;
               emptyFoundationAdded = true;
             }
-            addFoundationMove(sourceIndex, startIndex, slotIndex);
+            addFoundationMove(sourceIndex, startIndex, endIndex, slotIndex);
           }
+          startIndex = endIndex + 1;
         }
       });
 
       if (state.waste.length > 0) {
         for (const targetIndex of tableauTargets(-1, categoryOf(state.waste[state.waste.length - 1]))) {
-          addTableauMove(-1, -1, targetIndex, true);
+          addTableauMove(-1, -1, -1, targetIndex, true);
         }
         let emptyFoundationAdded = false;
         for (let slotIndex = 0; slotIndex < state.foundations.length; slotIndex += 1) {
@@ -789,7 +798,7 @@
             if (emptyFoundationAdded) continue;
             emptyFoundationAdded = true;
           }
-          addFoundationMove(-1, -1, slotIndex, true);
+          addFoundationMove(-1, -1, -1, slotIndex, true);
         }
       }
 
@@ -821,6 +830,7 @@
         solverSolutionMoves = solutionMoves;
         solverFailed = false;
         moveTarget = solutionMoves + 3;
+        moveCountElement.classList.toggle("over-limit", moves > moveTarget);
         goalLabel.textContent = `Kategorien ${completedCategories.size} / ${currentDeck().length} · Lösung ${solutionMoves} Züge · Ziel ${moveTarget}`;
         if (moves === 0) {
           setStatus(`Solver: eine vollständige Lösung in ${solutionMoves} Zügen gefunden. Ziel: höchstens ${moveTarget} Züge.`, "success");
@@ -945,7 +955,7 @@
       nextButton.hidden = true;
       roundLabel.textContent = `Runde ${round}`;
       goalLabel.textContent = "Solver berechnet eine Lösung …";
-      setStatus("Wähle eine offene Karte. Gleiche Kategorien lassen sich im Tableau zusammenlegen.");
+      setStatus("Wähle eine offene Karte. Zusammenhängende Karten derselben Kategorie bewegen sich immer gemeinsam.");
       render();
       const runId = ++solverRunId;
       const initialState = makeSolverState();
@@ -961,13 +971,35 @@
       }
       const column = tableau[selected.columnIndex];
       if (!column) return [];
-      return column.slice(selected.startIndex);
+      return column.slice(selected.startIndex, selected.endIndex + 1);
     }
 
     function selectionFor(card, source, columnIndex, cardIndex) {
-      return source === "waste"
-        ? { cardId: card.id, category: card.category, kind: card.kind, source }
-        : { cardId: card.id, category: card.category, kind: card.kind, source, columnIndex, startIndex: cardIndex };
+      if (source === "waste") {
+        return { cardId: card.id, category: card.category, kind: card.kind, source };
+      }
+      const column = tableau[columnIndex];
+      let startIndex = cardIndex;
+      let endIndex = cardIndex;
+      while (startIndex > 0) {
+        const previous = column[startIndex - 1];
+        if (!previous.faceUp || previous.category !== card.category) break;
+        startIndex -= 1;
+      }
+      while (endIndex < column.length - 1) {
+        const next = column[endIndex + 1];
+        if (!next.faceUp || next.category !== card.category) break;
+        endIndex += 1;
+      }
+      return {
+        cardId: card.id,
+        category: card.category,
+        kind: card.kind,
+        source,
+        columnIndex,
+        startIndex,
+        endIndex
+      };
     }
 
     function categoryProgress(categoryIndex) {
@@ -1034,7 +1066,8 @@
       target.type = "button";
       target.className = `foundation${foundation ? " gold-card" : " locked"}`;
       target.dataset.slotIndex = String(slotIndex);
-      if (selected && (selected.kind === "gold"
+      const selectedContainsGold = selectedCards().some(card => card.kind === "gold");
+      if (selected && (selectedContainsGold
         ? !foundation
         : foundation && selected.category === foundation.categoryIndex)) target.classList.add("is-target");
       target.setAttribute("aria-label", foundation
@@ -1151,6 +1184,7 @@
       });
 
       moveCountElement.textContent = String(moves);
+      moveCountElement.classList.toggle("over-limit", moveTarget > 0 && moves > moveTarget);
       goalLabel.textContent = solverFailed
         ? `Kategorien ${completedCategories.size} / ${currentDeck().length} · Kein Solver-Ziel`
         : solverSolutionMoves === null
@@ -1212,8 +1246,9 @@
         return card ? [card] : [];
       }
       const column = tableau[selected.columnIndex];
-      const moved = column.splice(selected.startIndex);
-      if (column.length > 0) column[column.length - 1].faceUp = true;
+      const reachesBottom = selected.endIndex === column.length - 1;
+      const moved = column.splice(selected.startIndex, selected.endIndex - selected.startIndex + 1);
+      if (reachesBottom && column.length > 0) column[column.length - 1].faceUp = true;
       return moved;
     }
 
@@ -1267,8 +1302,8 @@
         return;
       }
       if (!foundation) {
-        if (pile[0].kind !== "gold") {
-          setStatus("Ein freier Ablagestapel muss mit einer goldenen Kategorienkarte gestartet werden.", "error");
+        if (!pile.some(card => card.kind === "gold")) {
+          setStatus("Ein freier Ablagestapel muss die goldene Kategorienkarte enthalten.", "error");
           return;
         }
         if (completedCategories.has(categoryIndex)) {
@@ -1310,24 +1345,26 @@
       if (complete) {
         const hasMoveTarget = moveTarget > 0;
         const reachedMoveTarget = hasMoveTarget && moves <= moveTarget;
+        const moveUnit = moves === 1 ? "Zug" : "Züge";
+        const targetUnit = moveTarget === 1 ? "Zug" : "Züge";
         nextButton.hidden = false;
         setStatus(
           !hasMoveTarget
-            ? `Alle Karten in ${moves} Zügen abgelegt. Für diese Mischung konnte kein Solver-Ziel berechnet werden.`
+            ? `Alle Karten in ${moves} ${moveUnit} abgelegt. Für diese Mischung wurde kein Zugziel berechnet.`
             : reachedMoveTarget
-              ? `Alle Karten in ${moves} Zügen abgelegt – Zugziel erreicht!`
-              : `Alle Karten abgelegt, aber das Zugziel von ${moveTarget} Zügen wurde überschritten.`,
-          !hasMoveTarget || reachedMoveTarget ? "success" : "error"
+              ? `Alle Karten in ${moves} ${moveUnit} abgelegt – Zugziel erreicht!`
+              : `Alle Karten abgelegt, aber das Zugziel von ${moveTarget} ${targetUnit} wurde überschritten.`,
+          reachedMoveTarget ? "success" : hasMoveTarget ? "error" : ""
         );
         render();
         showModal(
-          !hasMoveTarget ? "Runde geschafft!" : reachedMoveTarget ? "Zugziel erreicht!" : "Runde geschafft!",
+          !hasMoveTarget ? "Runde beendet" : reachedMoveTarget ? "Zugziel erreicht!" : "Zugziel überschritten",
           !hasMoveTarget
-            ? `Alle Kategorien sind vollständig und der Nachziehstapel ist leer. Du hast ${moves} Züge gebraucht. Der Solver konnte für diese Mischung kein Zugziel berechnen.`
+            ? `Alle Kategorien und der Nachziehstapel sind leer. Du hast ${moves} ${moveUnit} gebraucht. Für diese Mischung wurde kein Zugziel berechnet.`
             : reachedMoveTarget
-            ? `Alle Kategorien sind vollständig und der Nachziehstapel ist leer. Du hast ${moves} von maximal ${moveTarget} Zügen gebraucht.`
-            : `Alle Kategorien sind vollständig und der Nachziehstapel ist leer. Du hast ${moves} Züge gebraucht; das Ziel waren höchstens ${moveTarget}.`,
-          reachedMoveTarget ? "✿" : "✓",
+            ? `Alle Kategorien sind vollständig und der Nachziehstapel ist leer. Du hast ${moves} von maximal ${moveTarget} ${targetUnit} gebraucht.`
+            : `Alle Kategorien sind vollständig und der Nachziehstapel ist leer. Du hast ${moves} ${moveUnit} gebraucht; das Ziel waren höchstens ${moveTarget} ${targetUnit}.`,
+          reachedMoveTarget ? "✿" : hasMoveTarget ? "!" : "–",
           "Weiter spielen",
           true
         );
@@ -1391,7 +1428,7 @@
           const foundIndex = column.findIndex(item => item.id === card.id);
           if (foundIndex !== -1) { columnIndex = index; cardIndex = foundIndex; }
         });
-        selected = { cardId: card.id, category: card.category, kind: card.kind, source: "tableau", columnIndex, startIndex: cardIndex };
+        selected = selectionFor(card, "tableau", columnIndex, cardIndex);
       }
       hintedCategory = card.category;
       setStatus(`Tipp: „${card.word}“ gehört zu „${currentDeck()[card.category].name}“.`, "success");
@@ -1501,7 +1538,7 @@
 
     rulesButton.addEventListener("click", () => showModal(
       "So geht's",
-      "Karten kannst du antippen und danach das Ziel antippen oder sie direkt dorthin ziehen. Für jede Runde werden sechs Kategorien zufällig aus allen Themen ausgewählt. Offene Wortkarten derselben Kategorie lassen sich im Tableau aufeinanderlegen und als Stapel bewegen. Eine goldene Kategorienkarte darf dort auf ein passendes Wort gelegt werden, aber keine Karte auf eine Kategorienkarte. Oben gibt es vier freie Ablagen: Starte eine Kategorie mit ihrer goldenen Karte und lege nur passende Wörter darauf. Der fertige Stapel wird automatisch geleert. Auch der Nachziehstapel muss leer sein. Ziel: alle Karten mit möglichst wenigen Zügen ablegen.",
+      "Karten kannst du antippen und danach das Ziel antippen oder sie direkt dorthin ziehen. Für jede Runde werden sechs Kategorien zufällig aus allen Themen ausgewählt. Zusammenhängende offene Karten derselben Kategorie bilden einen unteilbaren Stapel und werden immer gemeinsam bewegt. Eine goldene Kategorienkarte darf im Tableau auf ein passendes Wort gelegt werden, aber keine Karte auf eine Kategorienkarte. Oben gibt es vier freie Ablagen: Starte eine Kategorie mit ihrer goldenen Karte und lege nur passende Wörter darauf. Der fertige Stapel wird automatisch geleert. Auch der Nachziehstapel muss leer sein. Ziel: alle Karten mit möglichst wenigen Zügen ablegen.",
       "✦",
       "Alles klar"
     ));
