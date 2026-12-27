@@ -318,6 +318,21 @@
     .status { min-height: 25px; margin: 13px 0 0; color: #d4e0d7; text-align: center; font-size: 14px; line-height: 1.5; }
     .status.success { color: #f7df91; }
     .status.error { color: #ffd0b9; }
+    .difficulty-control {
+      width: min(100%, 560px);
+      margin: 12px auto 0;
+      padding: 10px 14px;
+      border: 1px solid rgb(255 255 255 / 22%);
+      border-radius: 14px;
+      color: #f4f6e9;
+      background: rgb(7 43 31 / 24%);
+    }
+    .difficulty-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .difficulty-heading label { font-size: 13px; font-weight: 700; }
+    .difficulty-value { color: #f4d77b; font-size: 12px; text-align: right; }
+    .difficulty-range { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; margin-top: 7px; color: #c7d9cf; font-size: 11px; }
+    .difficulty-range input { width: 100%; margin: 0; accent-color: #f4d274; cursor: pointer; }
+    .difficulty-note { margin: 5px 0 0; color: #c7d9cf; text-align: center; font-size: 11px; }
     .toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: 13px 0 0; }
     .control-button { min-width: 104px; padding: 0 14px; font-size: 14px; font-weight: 600; }
     .control-button:disabled { opacity: .42; cursor: not-allowed; }
@@ -394,6 +409,11 @@
       .card-back { border-width: 1px; }
       .empty-column { min-height: 86px; }
       .status { margin-top: 9px; font-size: 13px; }
+      .difficulty-control { margin-top: 9px; padding: 8px 10px; }
+      .difficulty-heading { align-items: flex-start; flex-direction: column; gap: 2px; }
+      .difficulty-value { text-align: left; }
+      .difficulty-range { gap: 7px; margin-top: 5px; font-size: 10px; }
+      .difficulty-note { margin-top: 3px; font-size: 10px; }
       .toolbar { gap: 6px; margin-top: 8px; }
       .control-button { min-width: 89px; min-height: 38px; padding: 0 8px; font-size: 12px; }
       .primary-button { min-height: 38px; padding: 0 12px; font-size: 13px; }
@@ -439,6 +459,18 @@
       <section class="top-row" id="topRow" aria-label="Freie Ablagestapel und Nachziehstapel"></section>
       <section class="tableau" id="tableau" aria-label="Wortkarten-Spalten"></section>
       <p class="status" id="status" role="status" aria-live="polite">Wähle eine offene Karte. Gleiche Kategorien lassen sich im Tableau zusammenlegen.</p>
+      <section class="difficulty-control" aria-labelledby="difficultyLabel">
+        <div class="difficulty-heading">
+          <label id="difficultyLabel" for="difficultySlider">Schwierigkeit für nächste Runde</label>
+          <output class="difficulty-value" id="difficultyValue" for="difficultySlider" aria-live="polite">Normal · 6 Kategorien · +3 Extra-Züge</output>
+        </div>
+        <div class="difficulty-range">
+          <span>Normal</span>
+          <input id="difficultySlider" type="range" min="0" max="3" step="1" value="0" aria-describedby="difficultyNote">
+          <span>Extrem</span>
+        </div>
+        <p class="difficulty-note" id="difficultyNote">Mehr Kategorien, weniger Extra-Züge und mehr Karten im Tableau. Gilt beim Neu mischen oder in der nächsten Runde.</p>
+      </section>
       <div class="toolbar">
         <button class="control-button" id="hintButton" type="button">✦ Tipp</button>
         <button class="control-button" id="undoButton" type="button" disabled>↶ Rückgängig</button>
@@ -454,7 +486,7 @@
     <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
       <div class="modal-icon" id="modalIcon" aria-hidden="true">✦</div>
       <h2 id="modalTitle">So geht's</h2>
-      <p id="modalText">Karten kannst du antippen und danach das Ziel antippen oder sie direkt dorthin ziehen. Für jede Runde werden sechs Kategorien zufällig aus allen Themen ausgewählt. Zusammenhängende offene Karten derselben Kategorie bilden einen unteilbaren Stapel und werden immer gemeinsam bewegt. Eine goldene Kategorienkarte darf im Tableau auf ein passendes Wort gelegt werden, aber keine Karte auf eine Kategorienkarte. Oben gibt es vier freie Ablagen: Starte eine Kategorie mit ihrer goldenen Karte und lege nur passende Wörter darauf. Der fertige Stapel wird automatisch geleert. Auch der Nachziehstapel muss leer sein. Jede Kartenbewegung, jeder Zug vom Nachziehstapel und jedes Zurücklegen zählt als Zug.</p>
+      <p id="modalText">Karten kannst du antippen und danach das Ziel antippen oder sie direkt dorthin ziehen. Je nach Schwierigkeit werden sechs bis zwölf Kategorien zufällig aus allen Themen ausgewählt. Zusammenhängende offene Karten derselben Kategorie bilden einen unteilbaren Stapel und werden immer gemeinsam bewegt. Eine goldene Kategorienkarte darf im Tableau auf ein passendes Wort gelegt werden, aber keine Karte auf eine Kategorienkarte. Oben gibt es vier freie Ablagen: Starte eine Kategorie mit ihrer goldenen Karte und lege nur passende Wörter darauf. Der fertige Stapel wird automatisch geleert. Auch der Nachziehstapel muss leer sein. Jede Kartenbewegung, jeder Zug vom Nachziehstapel und jedes Zurücklegen zählt als Zug.</p>
       <button class="primary-button" id="modalClose" type="button">Alles klar</button>
     </section>
   </div>
@@ -519,6 +551,8 @@
     const moveCountElement = document.querySelector("#moveCount");
     const roundLabel = document.querySelector("#roundLabel");
     const goalLabel = document.querySelector("#goalLabel");
+    const difficultySlider = document.querySelector("#difficultySlider");
+    const difficultyValue = document.querySelector("#difficultyValue");
     const undoButton = document.querySelector("#undoButton");
     const hintButton = document.querySelector("#hintButton");
     const newGameButton = document.querySelector("#newGameButton");
@@ -543,6 +577,8 @@
     let solverSolutionMoves = null;
     let solverFailed = false;
     let solverRunId = 0;
+    let solverDeadline = 0;
+    let roundSettings = null;
     let history = [];
     let hintedCategory = null;
     let hintTimer;
@@ -556,6 +592,28 @@
       return roundDeck;
     }
 
+    const SOLVER_TIME_LIMIT_MS = 120_000;
+
+    const difficultyLevels = [
+      { label: "Normal", categories: 6, extraMoves: 3 },
+      { label: "Knifflig", categories: 8, extraMoves: 2 },
+      { label: "Schwer", categories: 10, extraMoves: 1 },
+      { label: "Extrem", categories: 12, extraMoves: 0 }
+    ];
+
+    function selectedDifficulty() {
+      return difficultyLevels[Number(difficultySlider.value)];
+    }
+
+    function updateDifficultyValue() {
+      const { label, categories, extraMoves } = selectedDifficulty();
+      const moveText = extraMoves === 0
+        ? "keine Extra-Züge"
+        : `+${extraMoves} ${extraMoves === 1 ? "Extra-Zug" : "Extra-Züge"}`;
+      difficultyValue.textContent = `${label} · ${categories} Kategorien · ${moveText}`;
+      difficultySlider.setAttribute("aria-valuetext", difficultyValue.textContent);
+    }
+
     function shuffle(items) {
       const result = [...items];
       for (let i = result.length - 1; i > 0; i -= 1) {
@@ -565,7 +623,7 @@
       return result;
     }
 
-    function chooseRoundDeck() {
+    function chooseRoundDeck(categoryCount) {
       const chosen = [];
       const chosenNames = new Set();
       const chosenWords = new Set();
@@ -574,9 +632,9 @@
         chosen.push(category);
         chosenNames.add(category.name);
         category.words.forEach(word => chosenWords.add(word));
-        if (chosen.length === 6) return chosen;
+        if (chosen.length === categoryCount) return chosen;
       }
-      throw new Error("Es konnten nicht sechs eindeutige Kategorien für die Runde ausgewählt werden.");
+      throw new Error(`Es konnten nicht ${categoryCount} eindeutige Kategorien für die Runde ausgewählt werden.`);
     }
 
     function setStatus(message, type = "") {
@@ -817,19 +875,21 @@
     function solveDeal(runId, attempt, initial) {
       if (runId !== solverRunId) return;
       const beamWidth = [900, 1400, 1800][attempt];
-      const maxExpanded = [130000, 180000, 220000][attempt];
+      const maxExpanded = [180000, 260000, 360000][attempt];
+      const maxSeenStates = 450000;
       const maxDepth = 160;
       const seen = new Set();
       seen.add(solverStateKey(initial));
       let beam = [initial];
       let expanded = 0;
       let depth = 0;
+      let stateLimitReached = false;
 
       const finish = solutionMoves => {
         if (runId !== solverRunId) return;
         solverSolutionMoves = solutionMoves;
         solverFailed = false;
-        moveTarget = solutionMoves + 3;
+        moveTarget = solutionMoves + roundSettings.extraMoves;
         moveCountElement.classList.toggle("over-limit", moves > moveTarget);
         goalLabel.textContent = `Kategorien ${completedCategories.size} / ${currentDeck().length} · Lösung ${solutionMoves} Züge · Ziel ${moveTarget}`;
         if (moves === 0) {
@@ -839,16 +899,22 @@
 
       const failOrRetry = () => {
         if (runId !== solverRunId) return;
-        if (attempt < 2) {
+        if (attempt < 2 && performance.now() < solverDeadline) {
           const nextRunId = ++solverRunId;
           setStatus("Solver erweitert die Suche für diese Mischung …");
           window.setTimeout(() => solveDeal(nextRunId, attempt + 1, initial), 0);
           return;
         }
+        const timedOut = performance.now() >= solverDeadline;
         moveTarget = 0;
         solverFailed = true;
-        goalLabel.textContent = "Keine Lösung gefunden";
-        setStatus("Für diese Mischung konnte der Solver innerhalb seines Suchlimits keine Lösung finden. Bitte mische neu.", "error");
+        goalLabel.textContent = timedOut ? "Solver-Zeitlimit erreicht" : "Keine Lösung gefunden";
+        setStatus(
+          timedOut
+            ? "Der Solver hat sein Zeitlimit von 120 Sekunden erreicht. Für diese Mischung gibt es kein Zugziel."
+            : "Für diese Mischung konnte der Solver innerhalb seines Suchlimits keine Lösung finden. Bitte mische neu.",
+          "error"
+        );
       };
 
       const processLayer = () => {
@@ -859,8 +925,13 @@
         let beamIndex = 0;
 
         const collectCandidate = state => {
+          if (stateLimitReached) return;
           const key = solverStateKey(state);
           if (seen.has(key)) return;
+          if (seen.size >= maxSeenStates) {
+            stateLimitReached = true;
+            return;
+          }
           seen.add(key);
           if (solverIsSolved(state)) {
             foundAtDepth = depth + 1;
@@ -877,21 +948,33 @@
 
         const processChunk = () => {
           if (runId !== solverRunId) return;
+          if (performance.now() >= solverDeadline) {
+            failOrRetry();
+            return;
+          }
           const chunkEnd = Math.min(beamIndex + 50, beam.length);
           for (; beamIndex < chunkEnd; beamIndex += 1) {
             generateSolverMoves(beam[beamIndex], collectCandidate);
             expanded += 1;
           }
 
-          if (beamIndex < beam.length) {
-            window.setTimeout(processChunk, 0);
+          if (performance.now() >= solverDeadline) {
+            failOrRetry();
             return;
           }
           if (foundAtDepth !== null) {
             finish(foundAtDepth);
             return;
           }
-          if (nextByKey.size === 0 || expanded >= maxExpanded || depth >= maxDepth || seen.size > 350000) {
+          if (stateLimitReached) {
+            failOrRetry();
+            return;
+          }
+          if (beamIndex < beam.length) {
+            window.setTimeout(processChunk, 0);
+            return;
+          }
+          if (nextByKey.size === 0 || expanded >= maxExpanded || depth >= maxDepth) {
             failOrRetry();
             return;
           }
@@ -921,7 +1004,8 @@
 
     function startRound(solverAttempt = 0) {
       window.clearTimeout(hintTimer);
-      roundDeck = chooseRoundDeck();
+      roundSettings = selectedDifficulty();
+      roundDeck = chooseRoundDeck(roundSettings.categories);
       const deck = currentDeck();
       const cards = shuffle(deck.flatMap((category, categoryIndex) => [
         { id: `${round}-gold-${categoryIndex}`, word: category.name, category: categoryIndex, kind: "gold", faceUp: false },
@@ -934,12 +1018,20 @@
         }))
       ]));
 
-      tableau = [];
-      for (let columnIndex = 0; columnIndex < 7; columnIndex += 1) {
-        const column = cards.splice(0, columnIndex + 1);
-        column[column.length - 1].faceUp = true;
-        tableau.push(column);
+      const tableauCardCounts = Array.from({ length: 7 }, (_, index) => index + 1);
+      const targetTableauCount = Math.min(
+        cards.length,
+        28 + Math.max(0, roundSettings.categories - 6) * 3
+      );
+      while (tableauCardCounts.reduce((total, count) => total + count, 0) < targetTableauCount) {
+        const shortestColumn = tableauCardCounts.indexOf(Math.min(...tableauCardCounts));
+        tableauCardCounts[shortestColumn] += 1;
       }
+      tableau = tableauCardCounts.map(cardCount => {
+        const column = cards.splice(0, cardCount);
+        column[column.length - 1].faceUp = true;
+        return column;
+      });
       stock = cards;
       waste = [];
       foundations = Array.from({ length: 4 }, () => null);
@@ -960,6 +1052,7 @@
       const runId = ++solverRunId;
       const initialState = makeSolverState();
       normalizeSolverColumns(initialState);
+      solverDeadline = performance.now() + SOLVER_TIME_LIMIT_MS;
       window.setTimeout(() => solveDeal(runId, solverAttempt, initialState), 0);
     }
 
@@ -1455,6 +1548,7 @@
       modalBackdrop.hidden = true;
       if (continueRound) {
         round += 1;
+        updateDifficultyValue();
         startRound();
       }
       if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
@@ -1538,7 +1632,7 @@
 
     rulesButton.addEventListener("click", () => showModal(
       "So geht's",
-      "Karten kannst du antippen und danach das Ziel antippen oder sie direkt dorthin ziehen. Für jede Runde werden sechs Kategorien zufällig aus allen Themen ausgewählt. Zusammenhängende offene Karten derselben Kategorie bilden einen unteilbaren Stapel und werden immer gemeinsam bewegt. Eine goldene Kategorienkarte darf im Tableau auf ein passendes Wort gelegt werden, aber keine Karte auf eine Kategorienkarte. Oben gibt es vier freie Ablagen: Starte eine Kategorie mit ihrer goldenen Karte und lege nur passende Wörter darauf. Der fertige Stapel wird automatisch geleert. Auch der Nachziehstapel muss leer sein. Ziel: alle Karten mit möglichst wenigen Zügen ablegen.",
+      "Karten kannst du antippen und danach das Ziel antippen oder sie direkt dorthin ziehen. Je nach Schwierigkeit werden sechs bis zwölf Kategorien zufällig aus allen Themen ausgewählt. Zusammenhängende offene Karten derselben Kategorie bilden einen unteilbaren Stapel und werden immer gemeinsam bewegt. Eine goldene Kategorienkarte darf im Tableau auf ein passendes Wort gelegt werden, aber keine Karte auf eine Kategorienkarte. Oben gibt es vier freie Ablagen: Starte eine Kategorie mit ihrer goldenen Karte und lege nur passende Wörter darauf. Der fertige Stapel wird automatisch geleert. Auch der Nachziehstapel muss leer sein. Ziel: alle Karten mit möglichst wenigen Zügen ablegen.",
       "✦",
       "Alles klar"
     ));
@@ -1551,6 +1645,7 @@
     });
     hintButton.addEventListener("click", showHint);
     undoButton.addEventListener("click", undo);
+    difficultySlider.addEventListener("input", updateDifficultyValue);
     newGameButton.addEventListener("click", () => startRound());
     nextButton.addEventListener("click", () => {
       round += 1;
