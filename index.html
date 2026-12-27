@@ -164,20 +164,33 @@
     }
 
     .stock-button {
-      display: grid;
-      place-items: center;
+      padding: 4px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
       color: #fff;
       background:
         repeating-linear-gradient(45deg, transparent 0 8px, rgb(255 255 255 / 9%) 8px 10px),
         repeating-linear-gradient(-45deg, transparent 0 8px, rgb(255 255 255 / 8%) 8px 10px),
         #2f7a60;
       box-shadow: inset 0 0 0 3px rgb(255 255 255 / 28%), inset 0 0 0 6px rgb(255 255 255 / 11%);
-      font-size: 22px;
     }
 
-    .stock-button:disabled { opacity: .6; }
+    .stock-symbol { font-size: 20px; line-height: 1; }
+    .stock-label { width: 100%; font-size: 9px; line-height: 1.1; overflow-wrap: anywhere; }
+    .stock-count { font-size: 9px; line-height: 1.1; }
+
+    .stock-button:disabled {
+      opacity: .6;
+      cursor: default;
+    }
+
+    .word-card, .waste-card { touch-action: none; user-select: none; -webkit-user-select: none; }
 
     .waste-card {
+      position: relative;
       padding: 7px 5px;
       border: 2px solid var(--gold);
       color: var(--ink);
@@ -246,12 +259,40 @@
       box-shadow: 0 3px 10px rgb(0 0 0 / 18%), inset 0 0 0 2px rgb(255 255 255 / 38%);
     }
 
+    .foundation.gold-card {
+      color: #49381b;
+      background: linear-gradient(145deg, #fff6ce, #e7bc55 58%, #d29b39);
+      box-shadow: 0 3px 10px rgb(0 0 0 / 18%), inset 0 0 0 2px rgb(255 255 255 / 38%);
+    }
+
+    .foundation.gold-card .foundation-name { padding-top: 8px; color: #49381b; }
+    .foundation.gold-card .foundation-count { color: #694d1d; font-weight: 700; }
+
     .gold-card::before {
       content: "✦";
       position: absolute;
       top: 6px;
       color: #a67522;
       font-size: 13px;
+    }
+
+    .category-progress {
+      position: absolute;
+      bottom: 5px;
+      color: #694d1d;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .word-card.dragging, .waste-card.dragging {
+      opacity: .72;
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    .foundation.drop-target, .column.drop-target {
+      outline: 3px solid #f5d66d;
+      outline-offset: 2px;
     }
 
     .card-back {
@@ -339,6 +380,9 @@
       .foundation-hint { font-size: 8px; }
       .scoreline { margin-bottom: 7px; font-size: 10px; }
       .stock-button, .waste-card { min-height: 76px; border-radius: 8px; }
+      .stock-button { padding: 3px 1px; gap: 1px; }
+      .stock-symbol { font-size: 15px; }
+      .stock-label, .stock-count { font-size: 7px; }
       .waste-card { padding: 4px 2px; font-size: 10px; }
       .tableau { gap: 4px; margin-top: 15px; }
       .column { min-height: 96px; padding: 0; }
@@ -408,7 +452,7 @@
     <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
       <div class="modal-icon" id="modalIcon" aria-hidden="true">✦</div>
       <h2 id="modalTitle">So geht's</h2>
-      <p id="modalText">Offene Wortkarten derselben Kategorie kannst du im Tableau aufeinanderlegen und als Stapel bewegen. Oben gibt es vier freie Ablagen für mehr Kategorien. Starte eine Kategorie mit ihrer goldenen Karte, lege alle passenden Wörter dazu und der fertige Stapel wird automatisch geleert. Auch der Nachziehstapel muss leer sein. Jede Kartenbewegung, jeder Zug vom Nachziehstapel und jedes Zurücklegen zählt als Zug.</p>
+      <p id="modalText">Karten kannst du antippen und danach das Ziel antippen oder sie direkt dorthin ziehen. Für jede Runde werden sechs Kategorien zufällig aus allen Themen ausgewählt. Offene Wortkarten derselben Kategorie lassen sich im Tableau aufeinanderlegen und als Stapel bewegen. Eine goldene Kategorienkarte darf dort auf ein passendes Wort gelegt werden, aber keine Karte auf eine Kategorienkarte. Oben gibt es vier freie Ablagen: Starte eine Kategorie mit ihrer goldenen Karte und lege nur passende Wörter darauf. Der fertige Stapel wird automatisch geleert. Auch der Nachziehstapel muss leer sein. Jede Kartenbewegung, jeder Zug vom Nachziehstapel und jedes Zurücklegen zählt als Zug.</p>
       <button class="primary-button" id="modalClose" type="button">Alles klar</button>
     </section>
   </div>
@@ -416,23 +460,55 @@
   <script>
     "use strict";
 
-    const decks = [
-      [
-        { name: "Musik", words: ["Geige", "Flöte", "Trompete", "Klavier", "Harfe"] },
-        { name: "Wetter", words: ["Nieselregen", "Gewitter", "Hagel", "Frost", "Nebel"] },
-        { name: "Werkzeuge", words: ["Hammer", "Zange", "Feile", "Säge", "Bohrer"] },
-        { name: "Gartenblumen", words: ["Rose", "Tulpe", "Dahlie", "Lavendel", "Mohn"] },
-        { name: "Backwaren", words: ["Brezel", "Croissant", "Baguette", "Stollen", "Brötchen"] },
-        { name: "Waldtiere", words: ["Dachs", "Igel", "Luchs", "Fuchs", "Otter"] }
-      ],
-      [
-        { name: "Baumarten", words: ["Eiche", "Buche", "Ahorn", "Birke", "Linde"] },
-        { name: "Getränke", words: ["Limonade", "Kakao", "Espresso", "Kräutertee", "Apfelsaft"] },
-        { name: "Küchenhelfer", words: ["Schneebesen", "Sieb", "Reibe", "Kelle", "Nudelholz"] },
-        { name: "Himmelskörper", words: ["Komet", "Stern", "Mond", "Sonne", "Asteroid"] },
-        { name: "Verkehrsmittel", words: ["Fähre", "Straßenbahn", "Segelboot", "Fahrrad", "U-Bahn"] },
-        { name: "Stoffe", words: ["Seide", "Leinen", "Samt", "Wolle", "Baumwolle"] }
-      ]
+    const categoryPool = [
+      { name: "Musik", words: ["Geige", "Flöte", "Trompete", "Klavier", "Harfe"] },
+      { name: "Wetter", words: ["Nieselregen", "Gewitter", "Hagel", "Frost", "Nebel"] },
+      { name: "Werkzeuge", words: ["Hammer", "Zange", "Feile", "Säge", "Bohrer"] },
+      { name: "Gartenblumen", words: ["Rose", "Tulpe", "Dahlie", "Lavendel", "Mohn"] },
+      { name: "Backwaren", words: ["Brezel", "Croissant", "Baguette", "Stollen", "Brötchen"] },
+      { name: "Waldtiere", words: ["Dachs", "Igel", "Luchs", "Fuchs", "Biber"] },
+      { name: "Baumarten", words: ["Eiche", "Buche", "Ahorn", "Birke", "Linde"] },
+      { name: "Getränke", words: ["Limonade", "Kakao", "Espresso", "Kräutertee", "Apfelsaft"] },
+      { name: "Küchenhelfer", words: ["Schneebesen", "Sieb", "Reibe", "Kelle", "Wasserkocher"] },
+      { name: "Himmelskörper", words: ["Komet", "Stern", "Mond", "Sonne", "Asteroid"] },
+      { name: "Verkehrsmittel", words: ["Fähre", "Straßenbahn", "Segelboot", "Fahrrad", "U-Bahn"] },
+      { name: "Stoffe", words: ["Seide", "Leinen", "Samt", "Wolle", "Baumwolle"] },
+      { name: "Obst", words: ["Apfel", "Birne", "Kirsche", "Pflaume", "Aprikose"] },
+      { name: "Sportarten", words: ["Fußball", "Tennis", "Handball", "Volleyball", "Basketball"] },
+      { name: "Kleidung", words: ["Jacke", "Hose", "Hemd", "Rock", "Schal"] },
+      { name: "Schulsachen", words: ["Heft", "Bleistift", "Lineal", "Radiergummi", "Spitzer"] },
+      { name: "Meerestiere", words: ["Delfin", "Krabbe", "Qualle", "Seestern", "Oktopus"] },
+      { name: "Gemüse", words: ["Karotte", "Gurke", "Zucchini", "Aubergine", "Brokkoli"] },
+      { name: "Musikrichtungen", words: ["Jazz", "Rock", "Pop", "Klassik", "Reggae"] },
+      { name: "Berufe", words: ["Bäcker", "Ärztin", "Feuerwehrmann", "Lehrerin", "Zimmermann"] },
+      { name: "Haushaltsgeräte", words: ["Staubsauger", "Waschmaschine", "Wäschetrockner", "Bügeleisen", "Nähmaschine"] },
+      { name: "Vögel", words: ["Amsel", "Spatz", "Rotkehlchen", "Meise", "Specht"] },
+      { name: "Gewürze", words: ["Zimt", "Pfeffer", "Muskat", "Curry", "Kreuzkümmel"] },
+      { name: "Materialien", words: ["Holz", "Glas", "Stahl", "Kupfer", "Marmor"] },
+      { name: "Planeten", words: ["Merkur", "Venus", "Erde", "Mars", "Jupiter"] },
+      { name: "Süßigkeiten", words: ["Schokolade", "Lakritz", "Gummibärchen", "Karamell", "Bonbon"] },
+      { name: "Gefühle", words: ["Freude", "Ärger", "Angst", "Stolz", "Neugier"] },
+      { name: "Schmuckstücke", words: ["Ring", "Kette", "Armband", "Brosche", "Ohrring"] },
+      { name: "Fischarten", words: ["Forelle", "Karpfen", "Hecht", "Lachs", "Barsch"] },
+      { name: "Tanzarten", words: ["Walzer", "Tango", "Salsa", "Foxtrott", "Breakdance"] },
+      { name: "Insekten", words: ["Biene", "Ameise", "Schmetterling", "Libelle", "Marienkäfer"] },
+      { name: "Käsesorten", words: ["Gouda", "Emmentaler", "Brie", "Feta", "Mozzarella"] },
+      { name: "Gebirge", words: ["Alpen", "Anden", "Himalaya", "Pyrenäen", "Apenninen"] },
+      { name: "Räume im Haus", words: ["Küche", "Bad", "Wohnzimmer", "Schlafzimmer", "Arbeitszimmer"] },
+      { name: "Märchenwesen", words: ["Drache", "Einhorn", "Zwerg", "Hexe", "Fee"] },
+      { name: "Campingausrüstung", words: ["Zelt", "Schlafsack", "Isomatte", "Taschenlampe", "Campingkocher"] },
+      { name: "Hunderassen", words: ["Dackel", "Pudel", "Beagle", "Dalmatiner", "Schäferhund"] },
+      { name: "Körperteile", words: ["Schulter", "Ellbogen", "Knie", "Knöchel", "Handgelenk"] },
+      { name: "Hausbauteile", words: ["Dach", "Fenster", "Tür", "Wand", "Schornstein"] },
+      { name: "Küchenkräuter", words: ["Petersilie", "Schnittlauch", "Basilikum", "Thymian", "Rosmarin"] },
+      { name: "Naturkatastrophen", words: ["Erdbeben", "Lawine", "Vulkanausbruch", "Überschwemmung", "Erdrutsch"] },
+      { name: "Brettspiele", words: ["Schach", "Dame", "Mühle", "Backgammon", "Domino"] },
+      { name: "Kaffeespezialitäten", words: ["Espresso", "Cappuccino", "Latte macchiato", "Americano", "Mokka"] },
+      { name: "Blasinstrumente", words: ["Trompete", "Klarinette", "Saxofon", "Oboe", "Posaune"] },
+      { name: "Wüsten", words: ["Sahara", "Gobi", "Atacama", "Kalahari", "Namib"] },
+      { name: "Kunstformen", words: ["Malerei", "Bildhauerei", "Fotografie", "Theater", "Literatur"] },
+      { name: "Winteraktivitäten", words: ["Rodeln", "Skifahren", "Eislaufen", "Snowboarden", "Langlaufen"] },
+      { name: "Säugetiere", words: ["Elefant", "Giraffe", "Löwe", "Zebra", "Nashorn"] }
     ];
 
     const topRow = document.querySelector("#topRow");
@@ -453,6 +529,7 @@
     const rulesButton = document.querySelector("#rulesButton");
 
     let round = 1;
+    let roundDeck = [];
     let tableau = [];
     let stock = [];
     let waste = [];
@@ -469,9 +546,12 @@
     let hintTimer;
     let previousFocus = null;
     let complete = false;
+    let pointerDrag = null;
+    let suppressNextClick = false;
+    let suppressClickTimer;
 
     function currentDeck() {
-      return decks[(round - 1) % decks.length];
+      return roundDeck;
     }
 
     function shuffle(items) {
@@ -481,6 +561,20 @@
         [result[i], result[j]] = [result[j], result[i]];
       }
       return result;
+    }
+
+    function chooseRoundDeck() {
+      const chosen = [];
+      const chosenNames = new Set();
+      const chosenWords = new Set();
+      for (const category of shuffle(categoryPool)) {
+        if (chosenNames.has(category.name) || category.words.some(word => chosenWords.has(word))) continue;
+        chosen.push(category);
+        chosenNames.add(category.name);
+        category.words.forEach(word => chosenWords.add(word));
+        if (chosen.length === 6) return chosen;
+      }
+      throw new Error("Es konnten nicht sechs eindeutige Kategorien für die Runde ausgewählt werden.");
     }
 
     function setStatus(message, type = "") {
@@ -592,8 +686,10 @@
         if (pile.length === 0 || !pile.every(card => categoryOf(card) === categoryOf(pile[0]))) return;
 
         const destination = state.columns[targetIndex];
-        if (destination.cards.length > 0
-          && categoryOf(destination.cards[destination.cards.length - 1]) !== categoryOf(pile[0])) return;
+        if (destination.cards.length > 0) {
+          const topCard = destination.cards[destination.cards.length - 1];
+          if (isGold(topCard) || categoryOf(topCard) !== categoryOf(pile[0])) return;
+        }
 
         const next = cloneSolverState(state);
         if (wasteSource) {
@@ -613,7 +709,10 @@
         const seenTargets = new Set();
         state.columns.forEach((column, targetIndex) => {
           if (targetIndex === sourceIndex) return;
-          if (column.cards.length > 0 && categoryOf(column.cards[column.cards.length - 1]) !== categoryIndex) return;
+          if (column.cards.length > 0) {
+            const topCard = column.cards[column.cards.length - 1];
+            if (isGold(topCard) || categoryOf(topCard) !== categoryIndex) return;
+          }
           const signature = `${column.hidden}:${column.cards.join(",")}`;
           if (seenTargets.has(signature)) return;
           seenTargets.add(signature);
@@ -812,6 +911,7 @@
 
     function startRound(solverAttempt = 0) {
       window.clearTimeout(hintTimer);
+      roundDeck = chooseRoundDeck();
       const deck = currentDeck();
       const cards = shuffle(deck.flatMap((category, categoryIndex) => [
         { id: `${round}-gold-${categoryIndex}`, word: category.name, category: categoryIndex, kind: "gold", faceUp: false },
@@ -864,16 +964,37 @@
       return column.slice(selected.startIndex);
     }
 
+    function selectionFor(card, source, columnIndex, cardIndex) {
+      return source === "waste"
+        ? { cardId: card.id, category: card.category, kind: card.kind, source }
+        : { cardId: card.id, category: card.category, kind: card.kind, source, columnIndex, startIndex: cardIndex };
+    }
+
+    function categoryProgress(categoryIndex) {
+      const foundation = foundations.find(item => item && item.categoryIndex === categoryIndex);
+      return foundation ? foundation.count : 0;
+    }
+
     function makeCard(card, source, columnIndex, cardIndex) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = `word-card${card.kind === "gold" ? " gold-card" : ""}`;
-      button.textContent = card.word;
+      const wordLabel = document.createElement("span");
+      wordLabel.textContent = card.word;
+      button.append(wordLabel);
       button.dataset.cardId = card.id;
-      button.draggable = true;
+      button.dataset.categoryIndex = String(card.category);
+      const category = currentDeck()[card.category];
+      const progress = categoryProgress(card.category);
       button.setAttribute("aria-label", card.kind === "gold"
-        ? `Goldene Kategorienkarte ${card.word}, offene Karte`
+        ? `Goldene Kategorienkarte ${card.word}, ${progress} von ${category.words.length} Wörtern abgelegt, offene Karte`
         : `${card.word}, Kategorie ${currentDeck()[card.category].name}, offene Karte`);
+      if (card.kind === "gold") {
+        const progressLabel = document.createElement("span");
+        progressLabel.className = "category-progress";
+        progressLabel.textContent = `${progress}/${category.words.length}`;
+        button.append(progressLabel);
+      }
 
       const moving = selectedCards();
       if (moving.some(item => item.id === card.id)) button.classList.add("selected-in-pile");
@@ -887,22 +1008,21 @@
 
       button.addEventListener("click", event => {
         event.stopPropagation();
+        if (suppressNextClick) return;
         handleTableauCardClick(card, source, columnIndex, cardIndex);
       });
-      button.addEventListener("dragstart", event => {
-        selected = source === "waste"
-          ? { cardId: card.id, category: card.category, kind: card.kind, source }
-          : { cardId: card.id, category: card.category, kind: card.kind, source, columnIndex, startIndex: cardIndex };
-        setStatus(card.kind === "gold"
-          ? `Goldkarte „${card.word}“ ausgewählt.`
-          : `„${card.word}“ ausgewählt. Ziehe sie auf eine passende Ablage oder Spalte.`);
-        if (event.dataTransfer) {
-          event.dataTransfer.setData("text/plain", card.id);
-          event.dataTransfer.effectAllowed = "move";
-        }
-      });
-      button.addEventListener("dragend", () => {
-        if (selected) render();
+      button.addEventListener("pointerdown", event => {
+        if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0) || complete) return;
+        pointerDrag = {
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          element: button,
+          selection: selectionFor(card, source, columnIndex, cardIndex),
+          previousSelection: selected,
+          target: null,
+          dragging: false
+        };
       });
       return button;
     }
@@ -912,7 +1032,8 @@
       const category = foundation ? currentDeck()[foundation.categoryIndex] : null;
       const target = document.createElement("button");
       target.type = "button";
-      target.className = `foundation${foundation ? "" : " locked"}`;
+      target.className = `foundation${foundation ? " gold-card" : " locked"}`;
+      target.dataset.slotIndex = String(slotIndex);
       if (selected && (selected.kind === "gold"
         ? !foundation
         : foundation && selected.category === foundation.categoryIndex)) target.classList.add("is-target");
@@ -920,23 +1041,20 @@
         ? `Ablagestapel ${slotIndex + 1}: ${category.name}, ${foundation.count} von ${category.words.length}`
         : `Leerer Ablagestapel ${slotIndex + 1}. Mit einer goldenen Kategorienkarte starten`);
       target.addEventListener("click", () => moveToFoundation(slotIndex));
-      target.addEventListener("dragover", event => event.preventDefault());
-      target.addEventListener("drop", event => {
-        event.preventDefault();
-        moveToFoundation(slotIndex);
-      });
-
-      const icon = document.createElement("span");
-      icon.className = "foundation-icon";
-      icon.setAttribute("aria-hidden", "true");
-      icon.textContent = foundation ? "✦" : "◇";
+      if (!foundation) {
+        const icon = document.createElement("span");
+        icon.className = "foundation-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = "◇";
+        target.append(icon);
+      }
       const name = document.createElement("span");
       name.className = "foundation-name";
       name.textContent = category ? category.name : `Ablage ${slotIndex + 1}`;
       const count = document.createElement("span");
       count.className = "foundation-count";
       count.textContent = foundation ? `${foundation.count} / ${category.words.length}` : "Frei";
-      target.append(icon, name, count);
+      target.append(name, count);
       if (!foundation) {
         const hint = document.createElement("span");
         hint.className = "foundation-hint";
@@ -952,24 +1070,29 @@
 
       const stockSlot = document.createElement("div");
       stockSlot.className = "stock-slot";
-      if (stock.length > 0) {
-        const stockButton = document.createElement("button");
-        stockButton.type = "button";
-        stockButton.className = "stock-button";
-        stockButton.textContent = "↻";
-        stockButton.setAttribute("aria-label", `Nächste Karte ziehen, ${stock.length} Karten übrig`);
-        stockButton.addEventListener("click", drawCard);
-        stockSlot.append(stockButton);
-      } else {
-        const recycle = document.createElement("button");
-        recycle.type = "button";
-        recycle.className = "stock-button";
-        recycle.textContent = waste.length ? "↶" : "·";
-        recycle.disabled = waste.length === 0;
-        recycle.setAttribute("aria-label", waste.length ? "Ablagestapel zurücklegen" : "Nachziehstapel leer");
-        recycle.addEventListener("click", recycleWaste);
-        stockSlot.append(recycle);
-      }
+      const stockButton = document.createElement("button");
+      const canDraw = stock.length > 0;
+      const canRecycle = !canDraw && waste.length > 0;
+      stockButton.type = "button";
+      stockButton.className = "stock-button";
+      stockButton.disabled = !canDraw && !canRecycle;
+      stockButton.setAttribute("aria-label", canDraw
+        ? `Nachziehstapel, ${stock.length} Karten; nächste Karte ziehen`
+        : canRecycle
+          ? "Nachziehstapel, 0 Karten; Ablagestapel zurücklegen"
+          : "Nachziehstapel, 0 Karten; leer");
+      const stockSymbol = document.createElement("span");
+      stockSymbol.className = "stock-symbol";
+      stockSymbol.textContent = canDraw ? "↻" : canRecycle ? "↶" : "·";
+      const stockLabel = document.createElement("span");
+      stockLabel.className = "stock-label";
+      stockLabel.textContent = "Nachziehstapel";
+      const stockCount = document.createElement("span");
+      stockCount.className = "stock-count";
+      stockCount.textContent = `${stock.length} ${stock.length === 1 ? "Karte" : "Karten"}`;
+      stockButton.append(stockSymbol, stockLabel, stockCount);
+      stockButton.addEventListener("click", canDraw ? drawCard : recycleWaste);
+      stockSlot.append(stockButton);
       topRow.append(stockSlot);
 
       const wasteSlot = document.createElement("div");
@@ -993,11 +1116,7 @@
         columnElement.className = "column";
         columnElement.setAttribute("role", "group");
         columnElement.setAttribute("aria-label", `Spalte ${columnIndex + 1}`);
-        columnElement.addEventListener("dragover", event => event.preventDefault());
-        columnElement.addEventListener("drop", event => {
-          event.preventDefault();
-          moveToTableau(columnIndex);
-        });
+        columnElement.dataset.columnIndex = String(columnIndex);
         columnElement.addEventListener("click", event => {
           if (event.target === columnElement) moveToTableau(columnIndex);
         });
@@ -1044,9 +1163,7 @@
 
     function selectCard(card, source, columnIndex, cardIndex) {
       if (complete) return;
-      selected = source === "waste"
-        ? { cardId: card.id, category: card.category, kind: card.kind, source }
-        : { cardId: card.id, category: card.category, kind: card.kind, source, columnIndex, startIndex: cardIndex };
+      selected = selectionFor(card, source, columnIndex, cardIndex);
       setStatus(card.kind === "gold"
         ? `Goldkarte „${card.word}“ ausgewählt. Lege sie auf ihren Zielstapel oder verschiebe sie im Tableau.`
         : `„${card.word}“ ausgewählt. Verbinde es mit „${currentDeck()[card.category].name}“ oder lege es auf den passenden Zielstapel.`);
@@ -1115,6 +1232,10 @@
       }
       const destination = tableau[targetColumnIndex];
       if (!destination) return;
+      if (destination.length > 0 && destination[destination.length - 1].kind === "gold") {
+        setStatus("Auf eine Kategorienkarte im Tableau kannst du keine Karte legen.", "error");
+        return;
+      }
       if (destination.length > 0 && destination[destination.length - 1].category !== pile[0].category) {
         setStatus("Hier passen nur offene Karten derselben Kategorie zusammen.", "error");
         return;
@@ -1302,9 +1423,85 @@
       if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
     }
 
+    function dragTargetAt(x, y) {
+      const element = document.elementFromPoint(x, y);
+      return element ? element.closest(".foundation, .column") : null;
+    }
+
+    document.addEventListener("pointermove", event => {
+      const drag = pointerDrag;
+      if (!drag || drag.pointerId !== event.pointerId) return;
+      if (!drag.dragging) {
+        if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 8) return;
+        drag.dragging = true;
+        selected = drag.selection;
+        drag.element.classList.add("dragging");
+        setStatus("Karte oder Stapel ziehen und auf eine passende Spalte oder Ablage legen.");
+      }
+      event.preventDefault();
+      const target = dragTargetAt(event.clientX, event.clientY);
+      if (drag.target !== target) {
+        if (drag.target) drag.target.classList.remove("drop-target");
+        drag.target = target;
+        if (drag.target) drag.target.classList.add("drop-target");
+      }
+    }, { passive: false });
+
+    document.addEventListener("pointerup", event => {
+      const drag = pointerDrag;
+      if (!drag || drag.pointerId !== event.pointerId) return;
+      pointerDrag = null;
+      if (!drag.dragging) return;
+      event.preventDefault();
+      if (drag.target) drag.target.classList.remove("drop-target");
+      drag.element.classList.remove("dragging");
+      selected = drag.selection;
+      const target = dragTargetAt(event.clientX, event.clientY);
+      if (!target) {
+        setStatus("Ziehe die Karte auf eine passende Spalte oder Kategorie-Ablage.", "error");
+      } else if (target.classList.contains("foundation")) {
+        moveToFoundation(Number(target.dataset.slotIndex));
+      } else {
+        const targetColumnIndex = Number(target.dataset.columnIndex);
+        if (selected.source === "tableau" && selected.columnIndex === targetColumnIndex) {
+          selected = null;
+          setStatus("Der Kartenstapel bleibt in dieser Spalte.");
+          render();
+        } else {
+          moveToTableau(targetColumnIndex);
+        }
+      }
+      if (selected) render();
+      suppressNextClick = true;
+      window.clearTimeout(suppressClickTimer);
+      suppressClickTimer = window.setTimeout(() => {
+        suppressNextClick = false;
+      }, 300);
+    });
+
+    document.addEventListener("pointercancel", event => {
+      const drag = pointerDrag;
+      if (!drag || drag.pointerId !== event.pointerId) return;
+      pointerDrag = null;
+      if (drag.target) drag.target.classList.remove("drop-target");
+      drag.element.classList.remove("dragging");
+      if (drag.dragging) {
+        selected = drag.previousSelection;
+        render();
+      }
+    });
+
+    document.addEventListener("click", event => {
+      if (!suppressNextClick) return;
+      suppressNextClick = false;
+      window.clearTimeout(suppressClickTimer);
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }, true);
+
     rulesButton.addEventListener("click", () => showModal(
       "So geht's",
-      "Offene Wortkarten derselben Kategorie kannst du im Tableau aufeinanderlegen und als Stapel bewegen. Oben gibt es vier freie Ablagen für mehr Kategorien. Starte eine Kategorie mit ihrer goldenen Karte, lege alle passenden Wörter dazu und der fertige Stapel wird automatisch geleert. Auch der Nachziehstapel muss leer sein. Ziel: alle Karten mit möglichst wenigen Zügen ablegen.",
+      "Karten kannst du antippen und danach das Ziel antippen oder sie direkt dorthin ziehen. Für jede Runde werden sechs Kategorien zufällig aus allen Themen ausgewählt. Offene Wortkarten derselben Kategorie lassen sich im Tableau aufeinanderlegen und als Stapel bewegen. Eine goldene Kategorienkarte darf dort auf ein passendes Wort gelegt werden, aber keine Karte auf eine Kategorienkarte. Oben gibt es vier freie Ablagen: Starte eine Kategorie mit ihrer goldenen Karte und lege nur passende Wörter darauf. Der fertige Stapel wird automatisch geleert. Auch der Nachziehstapel muss leer sein. Ziel: alle Karten mit möglichst wenigen Zügen ablegen.",
       "✦",
       "Alles klar"
     ));
